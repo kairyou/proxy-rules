@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "bestvm.cloud",
+        "hostevaluate.com",
+        "hostloc.com",
+        "hostodo.com",
+        "kuaichedao.co",
+        "lowendspirit.com",
+        "lowendtalk.com",
+        "nnr.moe",
+        "prepaid-host.com",
+        "sym.moe",
+        "tcscloud.net",
+        "vpsxb.net"
+      ]
+    }
+  ]
+}
