@@ -6,13 +6,13 @@
 
 | Client | Private |
 | --- | --- |
-| Surge | [private.list](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/surge/private.list) |
-| Egern | [private.yaml](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/egern/private.yaml) |
-| sing-box | [private.json](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/sing-box/private.json) |
+| Surge | [private.list](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/surge/private.list) |
+| Egern | [private.yaml](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/egern/private.yaml) |
+| sing-box | [private.json](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/sing-box/private.json) |
 
 Choose the routing policy in your client. Place specific exceptions before this list in first-match configurations. For sing-box, use the JSON file as a source-format rule set. A locally cached copy allows startup even when the download host is unavailable.
 
-If you used both `private` and `vps`, refresh `private` and confirm it contains all 21 suffixes before removing the separate `vps` subscription. CDN caches may still serve the previous nine entries.
+After updating, check that the file contains all 21 suffixes. These URLs use the default version so clients can follow updates. If you publish a release tag, verify that the CDN still serves the intended list.
 
 ## Maintenance
 
