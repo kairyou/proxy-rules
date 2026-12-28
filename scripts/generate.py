@@ -9,7 +9,7 @@ LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
 
 
 def generate():
-    source = ROOT / "sources/private.txt"
+    source = ROOT / "sources/extra.txt"
     domains = []
     surge = []
     egern = ["domain_suffix_set:"]
@@ -34,9 +34,9 @@ def generate():
         raise ValueError(f"Empty source: {source}")
     rule = {"version": 2, "rules": [{"domain_suffix": domains}]}
     return {
-        "surge/private.list": "\n".join(surge) + "\n",
-        "egern/private.yaml": "\n".join(egern) + "\n",
-        "sing-box/private.json": json.dumps(rule, indent=2) + "\n",
+        "surge/extra.list": "\n".join(surge) + "\n",
+        "egern/extra.yaml": "\n".join(egern) + "\n",
+        "sing-box/extra.json": json.dumps(rule, indent=2) + "\n",
     }
 
 

@@ -19,19 +19,19 @@ If your client uses the first matching rule, put specific rules first. For examp
 
 ## Additional rule set
 
-This repository maintains `private`, a separate set of domain suffixes. Each suffix matches the domain itself and all its subdomains.
+This repository maintains `extra`, a separate set of domain suffixes. Each suffix matches the domain itself and all its subdomains.
 
 | Client | Subscription |
 | --- | --- |
-| Surge | [private.list](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/surge/private.list) |
-| Egern | [private.yaml](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/egern/private.yaml) |
-| sing-box | [private.json](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/sing-box/private.json) |
+| Surge | [extra.list](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/surge/extra.list) |
+| Egern | [extra.yaml](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/egern/extra.yaml) |
+| sing-box | [extra.json](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules@main/sing-box/extra.json) |
 
 For sing-box, select the `source` format for the JSON file.
 
 ### Maintenance
 
-1. Edit `sources/private.txt` using one lowercase domain per line. Keep credentials and internal hostnames out of this public file. Optional `#` headings appear in the Surge and Egern files. The JSON file preserves the order without comments.
+1. Edit `sources/extra.txt` using one lowercase domain per line. Keep credentials and internal hostnames out of this public file. Optional `#` headings appear in the Surge and Egern files. The JSON file preserves the order without comments.
 2. Run `python scripts/generate.py` with Python 3.9 or later. The generator rejects duplicate and overlapping suffixes.
 3. Run `python scripts/generate.py --check` to detect missing or stale outputs. Commit the source and all three generated files together.
-4. After publishing a release tag, verify that the unversioned subscription links still serve the intended files.
+4. Run `python -m unittest discover -s tests` and verify the three `@main` subscriptions after publishing. CDN caches may take time to refresh.
