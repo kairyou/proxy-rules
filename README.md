@@ -1,21 +1,37 @@
 # Proxy rules
 
-`private` is one public list of 21 domain suffixes for Surge, Egern and sing-box. It covers networking tools, community sites, hosting providers, reviews and relay services. Each suffix matches the domain and its subdomains. The name is a routing label. The list contains no private IP ranges.
+## Third-party rule sets
 
-## Subscriptions
+Use domain rules to match services and IP ranges to match networks. The examples use different file formats. Check each source for a format your client supports before subscribing.
 
-| Client | Private |
+| Use case | Examples | Source |
+| --- | --- | --- |
+| Web services and messaging | [Google](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.list), [Microsoft](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list), [Telegram](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.list) | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) |
+| Video streaming | [YouTube](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list), [Netflix](https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list) | [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) |
+| AI services | [OpenAI](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/openai.list), [Anthropic](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/anthropic.list), [full AI collection](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/all.list) | [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) |
+| Developer tools and network diagnostics | [`tools`](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/custom/surge/tools.list), [`ip-check`](https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/custom/surge/ip-check.list) | [VPSDance/ai-proxy-rules](https://github.com/VPSDance/ai-proxy-rules) |
+| Regional and service IP ranges | [China](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/cn.txt), [Telegram](https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/telegram.txt) | [Loyalsoldier/geoip](https://github.com/Loyalsoldier/geoip) |
+| Local networks | [LAN IP ranges](https://raw.githubusercontent.com/SukkaW/Surge/master/Source/ip/lan.conf) | [SukkaW/Surge](https://github.com/SukkaW/Surge) |
+
+Subscribe to `tools` and `ip-check` separately. Neither is included in the AI collections.
+
+If your client uses the first matching rule, put specific rules first. For example, place OpenAI before the full AI collection to handle it separately.
+
+## Additional rule set
+
+This repository maintains `private`, a separate set of domain suffixes. Each suffix matches the domain itself and all its subdomains.
+
+| Client | Subscription |
 | --- | --- |
 | Surge | [private.list](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/surge/private.list) |
 | Egern | [private.yaml](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/egern/private.yaml) |
 | sing-box | [private.json](https://testingcf.jsdelivr.net/gh/kairyou/proxy-rules/sing-box/private.json) |
 
-Choose the routing policy in your client. Place specific exceptions before this list in first-match configurations. For sing-box, use the JSON file as a source-format rule set. A locally cached copy allows startup even when the download host is unavailable.
+For sing-box, select the `source` format for the JSON file.
 
-After updating, check that the file contains all 21 suffixes. These URLs use the default version so clients can follow updates. If you publish a release tag, verify that the CDN still serves the intended list.
+### Maintenance
 
-## Maintenance
-
-Edit `sources/private.txt` using one lowercase domain per line. Use `#` headings to group related suffixes. Surge and Egern retain the headings. The JSON file follows the same order without comments. Duplicate and overlapping suffixes are rejected. Keep credentials and internal hostnames out of this public file.
-
-Run `python scripts/generate.py` with Python 3.9+ and commit the three generated files together with the source. Run `python scripts/generate.py --check` to detect missing or stale outputs.
+1. Edit `sources/private.txt` using one lowercase domain per line. Keep credentials and internal hostnames out of this public file. Optional `#` headings appear in the Surge and Egern files. The JSON file preserves the order without comments.
+2. Run `python scripts/generate.py` with Python 3.9 or later. The generator rejects duplicate and overlapping suffixes.
+3. Run `python scripts/generate.py --check` to detect missing or stale outputs. Commit the source and all three generated files together.
+4. After publishing a release tag, verify that the unversioned subscription links still serve the intended files.
