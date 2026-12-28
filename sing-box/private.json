@@ -3,15 +3,27 @@
   "rules": [
     {
       "domain_suffix": [
+        "nssurge.com",
+        "shadowsocks.org",
+        "wireguard.com",
         "binancezh.io",
         "cj.com",
         "liyuans.com",
         "namebase.io",
-        "nssurge.com",
-        "shadowsocks.org",
         "sososo.io",
         "v2ex.com",
-        "wireguard.com"
+        "bestvm.cloud",
+        "hostevaluate.com",
+        "hostodo.com",
+        "prepaid-host.com",
+        "hostloc.com",
+        "lowendspirit.com",
+        "lowendtalk.com",
+        "kuaichedao.co",
+        "nnr.moe",
+        "sym.moe",
+        "tcscloud.net",
+        "vpsxb.net"
       ]
     }
   ]

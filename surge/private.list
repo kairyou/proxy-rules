@@ -1,9 +1,26 @@
+# Networking tools
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,shadowsocks.org
+DOMAIN-SUFFIX,wireguard.com
+# Community and other sites
 DOMAIN-SUFFIX,binancezh.io
 DOMAIN-SUFFIX,cj.com
 DOMAIN-SUFFIX,liyuans.com
 DOMAIN-SUFFIX,namebase.io
-DOMAIN-SUFFIX,nssurge.com
-DOMAIN-SUFFIX,shadowsocks.org
 DOMAIN-SUFFIX,sososo.io
 DOMAIN-SUFFIX,v2ex.com
-DOMAIN-SUFFIX,wireguard.com
+# Hosting providers and reviews
+DOMAIN-SUFFIX,bestvm.cloud
+DOMAIN-SUFFIX,hostevaluate.com
+DOMAIN-SUFFIX,hostodo.com
+DOMAIN-SUFFIX,prepaid-host.com
+# Hosting communities
+DOMAIN-SUFFIX,hostloc.com
+DOMAIN-SUFFIX,lowendspirit.com
+DOMAIN-SUFFIX,lowendtalk.com
+# Network and relay services
+DOMAIN-SUFFIX,kuaichedao.co
+DOMAIN-SUFFIX,nnr.moe
+DOMAIN-SUFFIX,sym.moe
+DOMAIN-SUFFIX,tcscloud.net
+DOMAIN-SUFFIX,vpsxb.net
